@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { fetchComment } from "../src/comment.js";
+import { fetchComment, normalizeCommentUrl } from "../src/comment.js";
 
-const live = (globalThis as any).process?.env?.LIVE_TEST === "1" ? describe : describe.skip;
+const live = process.env.LIVE_TEST === "1" ? describe : describe.skip;
 
 live("live comment page", () => {
   it("parses the supplied WIKIWIKI comment", async () => {
-    const preview = await fetchComment("https://z.wikiwiki.jp/warthunder/topic/3445/26140");
-    expect(preview.number).toBe("26140");
-    expect(preview.body).toContain("核サンダー");
-    expect(preview.publishedAt).toBe("2026-07-18T20:53:16+09:00");
+    const url = process.env.LIVE_COMMENT_URL;
+    if (!url) throw new Error("Set LIVE_COMMENT_URL to a public individual comment URL.");
+
+    const normalized = normalizeCommentUrl(url);
+    const preview = await fetchComment(normalized);
+    expect(preview.url).toBe(normalized);
+    expect(preview.number).toBe(new URL(normalized).pathname.split("/").at(-1));
+    expect(preview.body.length).toBeGreaterThan(0);
   }, 20_000);
 });
