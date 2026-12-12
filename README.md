@@ -3,8 +3,10 @@
 DiscordへWIKIWIKI / zawazawaの**個別コメントURL**を貼ると、コメント本文を自動取得して埋め込み表示します。
 
 ```text
-https://z.wikiwiki.jp/warthunder/topic/3445/26140
+https://z.wikiwiki.jp/example-board/topic/123/456
 ```
+
+上記はURL形式を示す架空の例です。
 
 表示するものは本文、投稿日時、元コメントへのリンク、本文内の画像（存在する場合）だけです。投稿者名、投稿者ハッシュ、返信元は表示しません。
 
@@ -89,3 +91,9 @@ npm test
 npm run typecheck
 npm run build
 ```
+
+実際の公開ページで疎通を確認する場合だけ、`LIVE_TEST=1` と `LIVE_COMMENT_URL`（確認用の個別コメントURL）を環境変数に設定して `npm test` を実行してください。
+
+## ライセンス
+
+[MIT](LICENSE)
